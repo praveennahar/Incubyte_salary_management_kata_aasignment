@@ -52,4 +52,19 @@ RSpec.describe 'Employees', type: :request do
       end
     end
   end
+
+  describe 'GET /employees' do
+    let!(:employee1) { create(:employee) }
+    let!(:employee2) { create(:employee) }
+
+    it 'returns a list of employees' do
+      get '/employees'
+      
+      expect(response).to have_http_status(:ok)
+      
+      json_response = JSON.parse(response.body)
+      expect(json_response).to be_an(Array)
+      expect(json_response.length).to eq(2)
+    end
+  end
 end
