@@ -97,4 +97,48 @@ RSpec.describe 'Employees', type: :request do
       expect(response).to have_http_status(:no_content)
     end
   end
+
+  describe 'GET /employees/:id/salary' do
+    context 'when employee is from India' do
+      let!(:employee) { create(:employee, country: 'India', salary: 100_000) }
+
+      it 'deducts 10% tax' do
+        get "/employees/#{employee.id}/salary"
+
+        expect(response).to have_http_status(:ok)
+        json_response = JSON.parse(response.body)
+        expect(json_response['gross_salary']).to eq('100000.0')
+        expect(json_response['deductions']).to eq('10000.0')
+        expect(json_response['net_salary']).to eq('90000.0')
+      end
+    end
+
+    context 'when employee is from United States' do
+      let!(:employee) { create(:employee, country: 'United States', salary: 100_000) }
+
+      it 'deducts 12% tax' do
+        get "/employees/#{employee.id}/salary"
+
+        expect(response).to have_http_status(:ok)
+        json_response = JSON.parse(response.body)
+        expect(json_response['gross_salary']).to eq('100000.0')
+        expect(json_response['deductions']).to eq('12000.0')
+        expect(json_response['net_salary']).to eq('88000.0')
+      end
+    end
+
+    context 'when employee is from other country' do
+      let!(:employee) { create(:employee, country: 'Germany', salary: 100_000) }
+
+      it 'deducts 0% tax' do
+        get "/employees/#{employee.id}/salary"
+
+        expect(response).to have_http_status(:ok)
+        json_response = JSON.parse(response.body)
+        expect(json_response['gross_salary']).to eq('100000.0')
+        expect(json_response['deductions']).to eq('0.0')
+        expect(json_response['net_salary']).to eq('100000.0')
+      end
+    end
+  end
 end
