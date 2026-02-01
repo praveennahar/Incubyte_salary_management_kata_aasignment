@@ -34,6 +34,26 @@ class EmployeesController < ApplicationController
     head :no_content
   end
 
+  def salary
+    employee = Employee.find(params[:id])
+    gross_salary = employee.salary
+
+    tax_percentage = case employee.country
+                     when 'India' then 0.10
+                     when 'United States' then 0.12
+                     else 0.0
+                     end
+
+    deductions = gross_salary * tax_percentage
+    net_salary = gross_salary - deductions
+
+    render json: {
+      gross_salary: gross_salary,
+      deductions: deductions,
+      net_salary: net_salary
+    }, status: :ok
+  end
+
   private
 
   def employee_params

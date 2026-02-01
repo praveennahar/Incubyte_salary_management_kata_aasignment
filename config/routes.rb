@@ -5,7 +5,11 @@ Rails.application.routes.draw do
   # Can be used by load balancers and uptime monitors to verify that the app is live.
   get "up" => "rails/health#show", as: :rails_health_check
 
-  resources :employees, only: [:create, :show, :index, :update, :destroy]
+  resources :employees, only: [:create, :show, :index, :update, :destroy] do
+    member do
+      get :salary
+    end
+  end
 
   # Defines the root path route ("/")
   # root "posts#index"
