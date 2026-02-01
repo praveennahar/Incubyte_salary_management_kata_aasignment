@@ -85,4 +85,16 @@ RSpec.describe 'Employees', type: :request do
       expect(employee.job_title).to eq('Senior Engineer')
     end
   end
+
+  describe 'DELETE /employees/:id' do
+    let!(:employee) { create(:employee) }
+
+    it 'deletes the employee' do
+      expect {
+        delete "/employees/#{employee.id}"
+      }.to change(Employee, :count).by(-1)
+
+      expect(response).to have_http_status(:no_content)
+    end
+  end
 end
