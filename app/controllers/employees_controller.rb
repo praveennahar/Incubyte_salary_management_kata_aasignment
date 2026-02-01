@@ -1,10 +1,11 @@
 class EmployeesController < ApplicationController
   def create
-    employee = Employee.new(employee_params)
-    if employee.save
-      render json: employee, status: :created
+    result = Employees::Creator.build(employee_params)
+
+    if result[:success]
+      render json: result[:employee], status: :created
     else
-      render json: employee.errors, status: :unprocessable_entity
+      render json: result[:errors], status: :unprocessable_entity
     end
   end
 
