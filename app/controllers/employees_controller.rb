@@ -19,6 +19,15 @@ class EmployeesController < ApplicationController
     render json: employees, status: :ok
   end
 
+  def update
+    employee = Employee.find(params[:id])
+    if employee.update(employee_params)
+      render json: employee, status: :ok
+    else
+      render json: employee.errors, status: :unprocessable_entity
+    end
+  end
+
   private
 
   def employee_params
