@@ -1,4 +1,6 @@
 class EmployeesController < ApplicationController
+  before_action :set_employee, only: [:show, :update, :destroy, :salary]
+
   def create
     result = Employees::Creator.build(employee_params)
 
@@ -10,8 +12,7 @@ class EmployeesController < ApplicationController
   end
   
   def show
-    employee = Employee.find(params[:id])
-    render json: employee, status: :ok
+    render json: @employee, status: :ok
   end
 
   def index
@@ -20,41 +21,28 @@ class EmployeesController < ApplicationController
   end
 
   def update
-    employee = Employee.find(params[:id])
-    if employee.update(employee_params)
-      render json: employee, status: :ok
+    if @employee.update(employee_params)
+      render json: @employee, status: :ok
     else
-      render json: employee.errors, status: :unprocessable_entity
+      render json: @employee.errors, status: :unprocessable_entity
     end
   end
 
   def destroy
-    employee = Employee.find(params[:id])
-    employee.destroy
+    @employee.destroy
     head :no_content
   end
 
   def salary
-    employee = Employee.find(params[:id])
-    gross_salary = employee.salary
-
-    tax_percentage = case employee.country
-                     when 'India' then 0.10
-                     when 'United States' then 0.12
-                     else 0.0
-                     end
-
-    deductions = gross_salary * tax_percentage
-    net_salary = gross_salary - deductions
-
-    render json: {
-      gross_salary: gross_salary,
-      deductions: deductions,
-      net_salary: net_salary
-    }, status: :ok
+    result = Employees::SalaryCalculator.calculate(@employee)
+    render json: result, status: :ok
   end
 
   private
+
+  def set_employee
+    @employee = Employee.find(params[:id])
+  end
 
   def employee_params
     params.require(:employee).permit(:full_name, :job_title, :country, :salary)
