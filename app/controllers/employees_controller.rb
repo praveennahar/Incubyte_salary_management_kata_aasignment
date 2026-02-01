@@ -14,6 +14,11 @@ class EmployeesController < ApplicationController
     render json: employee, status: :ok
   end
 
+  def index
+    employees = Employee.all
+    render json: employees, status: :ok
+  end
+
   private
 
   def employee_params
