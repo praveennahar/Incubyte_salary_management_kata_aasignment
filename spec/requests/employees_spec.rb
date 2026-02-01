@@ -25,4 +25,31 @@ RSpec.describe 'Employees', type: :request do
       end
     end
   end
+
+  describe 'GET /employees/:id' do
+    context 'when employee exists' do
+      let!(:employee) { create(:employee) }
+
+      it 'returns the employee' do
+        get "/employees/#{employee.id}"
+        
+        expect(response).to have_http_status(:ok)
+        
+        json_response = JSON.parse(response.body)
+        expect(json_response['id']).to eq(employee.id)
+        expect(json_response['full_name']).to eq(employee.full_name)
+        expect(json_response['job_title']).to eq(employee.job_title)
+        expect(json_response['country']).to eq(employee.country)
+        # Decimal is serialised as string in JSON by default in Rails
+        expect(json_response['salary']).to eq(employee.salary.to_s) 
+      end
+    end
+
+    context 'when employee does not exist' do
+      it 'returns not found' do
+        get '/employees/999999'
+        expect(response).to have_http_status(:not_found)
+      end
+    end
+  end
 end
