@@ -8,6 +8,11 @@ class EmployeesController < ApplicationController
       render json: result[:errors], status: :unprocessable_entity
     end
   end
+  
+  def show
+    employee = Employee.find(params[:id])
+    render json: employee, status: :ok
+  end
 
   private
 
