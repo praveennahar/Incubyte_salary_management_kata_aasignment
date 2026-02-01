@@ -70,4 +70,19 @@ RSpec.describe 'Employees', type: :request do
       expect(json_response.map { |e| e['full_name'] }).to contain_exactly(employee1.full_name, employee2.full_name)
     end
   end
+
+  describe 'PUT /employees/:id' do
+    let!(:employee) { create(:employee) }
+    let(:new_attributes) { { salary: 120_000, job_title: 'Senior Engineer' } }
+
+    it 'updates the employee' do
+      put "/employees/#{employee.id}", params: { employee: new_attributes }
+      
+      expect(response).to have_http_status(:ok)
+      
+      employee.reload
+      expect(employee.salary).to eq(120_000)
+      expect(employee.job_title).to eq('Senior Engineer')
+    end
+  end
 end
