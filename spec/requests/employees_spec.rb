@@ -65,6 +65,9 @@ RSpec.describe 'Employees', type: :request do
       json_response = JSON.parse(response.body)
       expect(json_response).to be_an(Array)
       expect(json_response.length).to eq(2)
+      
+      expect(json_response.map { |e| e['id'] }).to contain_exactly(employee1.id, employee2.id)
+      expect(json_response.map { |e| e['full_name'] }).to contain_exactly(employee1.full_name, employee2.full_name)
     end
   end
 end
