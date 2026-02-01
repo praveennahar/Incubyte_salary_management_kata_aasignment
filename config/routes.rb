@@ -11,6 +11,8 @@ Rails.application.routes.draw do
     end
   end
 
+  get '/salary_metrics', to: 'salary_metrics#index'
+
   # Defines the root path route ("/")
   # root "posts#index"
 end
