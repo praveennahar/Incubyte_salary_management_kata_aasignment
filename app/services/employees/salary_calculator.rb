@@ -10,12 +10,12 @@ module Employees
 
     def calculate
       gross_salary = @employee.salary
-      
+
       tax_percentage = case @employee.country
-                       when 'India' then 0.10
-                       when 'United States' then 0.12
-                       else 0.0
-                       end
+      when "India" then 0.10
+      when "United States" then 0.12
+      else 0.0
+      end
 
       deductions = gross_salary * tax_percentage
       net_salary = gross_salary - deductions

@@ -7,7 +7,7 @@ RSpec.describe Employees::SalaryCalculator do
 
       it 'deducts 10% tax' do
         result = described_class.calculate(employee)
-        
+
         expect(result[:gross_salary]).to eq(100_000)
         expect(result[:deductions]).to eq(10_000)
         expect(result[:net_salary]).to eq(90_000)
@@ -19,7 +19,7 @@ RSpec.describe Employees::SalaryCalculator do
 
       it 'deducts 12% tax' do
         result = described_class.calculate(employee)
-        
+
         expect(result[:gross_salary]).to eq(100_000)
         expect(result[:deductions]).to eq(12_000)
         expect(result[:net_salary]).to eq(88_000)
@@ -31,7 +31,7 @@ RSpec.describe Employees::SalaryCalculator do
 
       it 'deducts 0% tax' do
         result = described_class.calculate(employee)
-        
+
         expect(result[:gross_salary]).to eq(100_000)
         expect(result[:deductions]).to eq(0)
         expect(result[:net_salary]).to eq(100_000)

@@ -1,5 +1,5 @@
 class EmployeesController < ApplicationController
-  before_action :set_employee, only: [:show, :update, :destroy, :salary]
+  before_action :set_employee, only: [ :show, :update, :destroy, :salary ]
 
   def create
     result = Employees::Creator.build(employee_params)
@@ -10,7 +10,7 @@ class EmployeesController < ApplicationController
       render json: result[:errors], status: :unprocessable_entity
     end
   end
-  
+
   def show
     render json: @employee, status: :ok
   end

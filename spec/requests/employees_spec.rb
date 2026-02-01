@@ -14,9 +14,9 @@ RSpec.describe 'Employees', type: :request do
     context 'with valid parameters' do
       it 'creates a new Employee' do
         post '/employees', params: { employee: valid_attributes }
-        
+
         expect(response).to have_http_status(:created)
-        
+
         json_response = JSON.parse(response.body)
         expect(json_response['full_name']).to eq('John Doe')
         expect(json_response['job_title']).to eq('Software Engineer')
@@ -32,16 +32,16 @@ RSpec.describe 'Employees', type: :request do
 
       it 'returns the employee' do
         get "/employees/#{employee.id}"
-        
+
         expect(response).to have_http_status(:ok)
-        
+
         json_response = JSON.parse(response.body)
         expect(json_response['id']).to eq(employee.id)
         expect(json_response['full_name']).to eq(employee.full_name)
         expect(json_response['job_title']).to eq(employee.job_title)
         expect(json_response['country']).to eq(employee.country)
         # Decimal is serialised as string in JSON by default in Rails
-        expect(json_response['salary']).to eq(employee.salary.to_s) 
+        expect(json_response['salary']).to eq(employee.salary.to_s)
       end
     end
 
@@ -59,13 +59,13 @@ RSpec.describe 'Employees', type: :request do
 
     it 'returns a list of employees' do
       get '/employees'
-      
+
       expect(response).to have_http_status(:ok)
-      
+
       json_response = JSON.parse(response.body)
       expect(json_response).to be_an(Array)
       expect(json_response.length).to eq(2)
-      
+
       expect(json_response.map { |e| e['id'] }).to contain_exactly(employee1.id, employee2.id)
       expect(json_response.map { |e| e['full_name'] }).to contain_exactly(employee1.full_name, employee2.full_name)
     end
@@ -77,9 +77,9 @@ RSpec.describe 'Employees', type: :request do
 
     it 'updates the employee' do
       put "/employees/#{employee.id}", params: { employee: new_attributes }
-      
+
       expect(response).to have_http_status(:ok)
-      
+
       employee.reload
       expect(employee.salary).to eq(120_000)
       expect(employee.job_title).to eq('Senior Engineer')
